@@ -1,0 +1,32 @@
+
+.notifications-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 4px solid #ff9800;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    margin: 15px 20px;
+}
+
+.notifications-card h3 {
+    font-size: 20px;
+    font-weight: bold;
+    color: #173f70;
+    margin-bottom: 15px;
+}
+
+.notification {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.notification p {
+    margin-bottom: 5px;
+    color: #263238;
+    font-weight: bold;
+}
+
+.notification span {
+    color: #777;
+    font-size: 14px;
+}

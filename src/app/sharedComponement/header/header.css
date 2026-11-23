@@ -1,0 +1,41 @@
+
+.app-banner {
+    background: linear-gradient(100deg, #173f70, #3478bd);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin: 20px 20px 0;
+}
+
+.app-banner h1 {
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.app-banner p {
+    font-size: 14px;
+    margin: 0;
+}
+
+.navbar {
+    background-color: white;
+    padding: 12px;
+}
+
+.navbar-nav {
+    gap: 10px;
+}
+
+.navbar .nav-link {
+    color: #17365d;
+    font-weight: bold;
+    padding: 8px 18px;
+    border-radius: 7px;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    background-color: #2865b5;
+    color: white;
+}

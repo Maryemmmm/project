@@ -1,0 +1,13 @@
+
+:host {
+    display: block;
+    font-family: Georgia, serif;
+    color: #17365d;
+    background-color: #f8f9fb;
+    min-height: 100vh;
+}
+
+.container {
+    width: 95%;
+    margin: 20px auto;
+}

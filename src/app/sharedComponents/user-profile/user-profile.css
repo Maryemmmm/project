@@ -1,0 +1,54 @@
+
+.profile-card {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    grid-template-rows: auto auto auto;
+    align-items: center;
+    column-gap: 15px;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 4px solid #3478bd;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    margin: 15px 20px;
+    text-align: left;
+}
+
+.profile-card img {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #eaf2fc;
+    padding: 8px;
+}
+
+.profile-card h3 {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 20px;
+    font-weight: bold;
+    color: #173f70;
+    margin: 0;
+}
+
+.profile-card > p {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 5px 0;
+    color: #555;
+    font-size: 14px;
+}
+
+.profile-info {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+.profile-info p {
+    margin: 4px 0;
+    color: #333;
+    font-size: 13px;
+}

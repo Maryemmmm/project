@@ -1,58 +1,91 @@
 
-<div class="container py-5">
+<div class="container mt-4">
 
-  <!-- Page Header -->
-  <div class="text-center mb-5">
-    <h2 class="fw-bold display-5">Upcoming Conferences</h2>
-    <p class="text-muted">
-      Discover our latest events and join us!
-    </p>
-  </div>
+    
+    <div class="page-header">
+        <h1>Upcoming Conferences</h1>
+        <p>Discover our latest events and join us!</p>
+    </div>
 
-  <!-- Conference Cards -->
-  <div class="row g-4">
+    <div class="search-container">
+        <input
+            type="text"
+            name="search"
+            class="form-control"
+            placeholder="Search by title..."
+            [(ngModel)]="searchTitle">
+    </div>
 
-    @for (conf of conferences; track conf.title) {
-      <div class="col-lg-4 col-md-6">
-
-        <div class="card conference-card h-100 border-0 shadow-sm">
-
-          <img
-            [src]="conf.picture"
-            class="card-img-top conference-img"
-            [alt]="conf.title">
-
-          <div class="card-body p-4">
-
-            <h5 class="card-title fw-bold">
-              {{ conf.title }}
-            </h5>
-
-            <p class="text-muted mb-2">
-              📅 {{ conf.date }}
-            </p>
-
-            <p class="text-muted mb-3">
-              📍 {{ conf.address }}
-            </p>
-
-            <div class="d-flex justify-content-between align-items-center">
-
-              <span class="badge bg-success-subtle text-success">
-                {{ conf.available_places }} places available
-              </span>
-
-              <button class="btn btn-primary btn-sm">
-                Details
-              </button>
-
-            </div>
-
-          </div>
+   
+    @if (list.length == 0) {
+        <div class="alert alert-info text-center">
+            No conferences available.
         </div>
-
-      </div>
     }
 
-  </div>
+
+    @else if (filteredList.length == 0) {
+        <div class="alert alert-warning text-center">
+            No conference found.
+        </div>
+    }
+
+  
+    @else {
+        <div class="row">
+
+            @for (conf of filteredList; track conf.title) {
+
+                <div class="col-md-4 mb-4">
+
+                    <div class="card h-100">
+
+                        <img
+                            [src]="conf.picture"
+                            class="card-img-top"
+                            [alt]="conf.title">
+
+                        <div class="card-body">
+
+                            <h5 class="card-title">
+                                {{ conf.title | uppercase }}
+                            </h5>
+
+                            <p class="card-text">
+                                {{ conf.description }}
+                            </p>
+
+                            <p class="card-text">
+                                📅 {{ conf.date | date:'dd/MM/yyyy' }}
+                            </p>
+
+                            <p class="card-text">
+                                Available places:
+                                {{ getAvailablePlaces(conf) }}
+                            </p>
+
+                            <button
+                                class="btn w-100"
+                                [ngClass]="{
+                                    'btn-success': getAvailablePlaces(conf) >= 10,
+                                    'btn-warning': getAvailablePlaces(conf) > 0 && getAvailablePlaces(conf) < 10,
+                                    'btn-danger': getAvailablePlaces(conf) == 0
+                                }"
+                                [disabled]="getAvailablePlaces(conf) == 0"
+                                (click)="participate(conf)">
+
+                                {{ getAvailablePlaces(conf) == 0 ? 'Full' : 'Participate' }}
+
+                            </button>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            }
+
+        </div>
+    }
+
 </div>

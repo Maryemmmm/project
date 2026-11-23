@@ -1,4 +1,68 @@
-<h1>{{title}}</h1>
-<button class="btn btn-sm btn-primary"(click)="change()" [hidden]="!state">
-    change 
-</button>    
+
+<div class="page-header">
+    <h1>Upcoming Conferences</h1>
+    <p>Discover our latest events and join us!</p>
+</div>
+
+<div class="search-container">
+    <input type="text" name="search"
+        class="form-control"
+        placeholder="Search by title..."
+        [(ngModel)]="searchTitle">
+</div>
+
+<div class="container mt-4">
+
+    @if (list.length == 0) {
+        <div class="alert alert-info text-center">
+            No conferences available.
+        </div>
+    }
+    @else {
+        <div class="row">
+
+            @for (conf of list; track conf.title) {
+                @if(searchTitle == '' || conf.title.toLowerCase().includes(searchTitle.toLowerCase())
+                ) {
+
+                    <div class="col-md-4">
+                        <div class="card">
+
+                            <img [src]="conf.picture" class="card-img-top" [alt]="conf.title">
+
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    {{conf.title | uppercase}}
+                                </h5>
+
+                                <p>{{conf.description}}</p>
+
+                                <p>📅 {{conf.date | date:'dd/MM/yyyy'}}</p>
+
+                                <p>
+                                    Available places:
+                                    {{conf.nbrMax - conf.nbrReservation}}
+                                </p>
+
+                                <button
+                                    class="btn w-100"
+                                    [ngClass]="{
+                                        'btn-success': conf.nbrMax - conf.nbrReservation >= 10,
+                                        'btn-warning': conf.nbrMax - conf.nbrReservation > 0 && conf.nbrMax - conf.nbrReservation < 10,
+                                        'btn-danger': conf.nbrMax == conf.nbrReservation
+                                    }"
+                                    [disabled]="conf.nbrMax == conf.nbrReservation"
+                                    (click)="participate(conf)">
+                                    Participate
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                }
+            }
+
+        </div>
+    }
+</div>

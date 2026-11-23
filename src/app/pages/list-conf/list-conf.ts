@@ -1,45 +1,60 @@
 
-import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { Conference } from '../../models/conference';
 
 @Component({
   selector: 'app-list-conf',
-  imports: [],
+  imports: [CommonModule, FormsModule],
   templateUrl: './list-conf.html',
   styleUrl: './list-conf.css'
 })
+export class ListConf implements OnInit {
 
-export class ListConf {
+  title: string = '';
+  list: Conference[] = [];
+  searchTitle: string = '';
 
-  
-conferences = [
-  {
-    picture: 'https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&v=2',
-    title: 'AI & Technology Summit',
-    date: '20 November 2026',
-    address: 'Darmstadt, Germany',
-    available_places: 45
-  },
-  {
-    picture: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800&v=2',
-    title: 'Innovation Forum',
-    date: '25 November 2026',
-    address: 'Frankfurt, Germany',
-    available_places: 28
-  },
-  {
-    picture: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&v=2',
-    title: 'Digital Business Conference',
-    date: '02 December 2026',
-    address: 'Berlin, Germany',
-    available_places: 15
-  },
-  {
-    picture: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800&v=2',
-    title: 'Web Development Days',
-    date: '10 December 2026',
-    address: 'Munich, Germany',
-    available_places: 32
+  constructor() {}
+
+  ngOnInit(): void {
+
+    this.list = [
+      {
+        title: 'conference angular',
+        description: 'web dev conf and workshop',
+        date: '2027-04-28',
+        nbrMax: 20,
+        nbrReservation: 19,
+        picture: 'https://images.unsplash.com/photo-1511578314322-379afb476865?w=800'
+      },
+      {
+        title: 'conference React',
+        description: 'web dev conf and workshop',
+        date: '2027-04-28',
+        nbrMax: 20,
+        nbrReservation: 10,
+        picture: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800'
+      }
+    ];
+
   }
-];
+
+  get filteredList(): Conference[] {
+    return this.list.filter(conf =>
+      conf.title.toLowerCase().includes(this.searchTitle.toLowerCase())
+    );
+  }
+
+  participate(conf: Conference): void {
+    if (conf.nbrReservation < conf.nbrMax) {
+      conf.nbrReservation++;
+    }
+  }
+
+  getAvailablePlaces(conf: Conference): number {
+    return conf.nbrMax - conf.nbrReservation;
+  }
 
 }
