@@ -1,4 +1,7 @@
-export interface Conference {
+// entity ? // non DTO : response backendSide 
+// une interface est une couche abstraite 
+
+ export interface Conference {
   title: string;
   description: string;
   date: string;

@@ -10,6 +10,7 @@ import { Notifications } from './sharedComponents/notifications/notifications';
 
 @Component({
  imports: [
+    RouterOutlet,
     Header,
     Home,
     Footer,
