@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Conference } from '../../models/conference';
+import { ConferenceService } from '../../service/conference-service';
 
 @Component({
   selector: 'app-list-conf',
@@ -16,29 +17,12 @@ export class ListConf implements OnInit {
   list: Conference[] = [];
   searchTitle: string = '';
 
-  constructor() {}
+  constructor(private confService: ConferenceService) {}
 
   ngOnInit(): void {
 
-    this.list = [
-      {
-        title: 'conference angular',
-        description: 'web dev conf and workshop',
-        date: '2027-04-28',
-        nbrMax: 20,
-        nbrReservation: 19,
-        picture: 'https://images.unsplash.com/photo-1511578314322-379afb476865?w=800'
-      },
-      {
-        title: 'conference React',
-        description: 'web dev conf and workshop',
-        date: '2027-04-28',
-        nbrMax: 20,
-        nbrReservation: 10,
-        picture: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800'
-      }
-    ];
-
+    this.list =this.confService.list;
+    console.log(this.list);
   }
 
   get filteredList(): Conference[] {

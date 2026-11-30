@@ -2,6 +2,7 @@
 // une interface est une couche abstraite 
 
  export interface Conference {
+  id:number;
   title: string;
   description: string;
   date: string;
